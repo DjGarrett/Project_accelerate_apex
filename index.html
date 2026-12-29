@@ -487,7 +487,7 @@
 
         .ship-dock {
             display: grid;
-            grid-template-columns: repeat(8, minmax(0, 1fr));
+            grid-template-columns: repeat(10, minmax(0, 1fr));
             gap: 6px;
             background: var(--bg-glass-strong);
             border: 1px solid var(--border-subtle);
@@ -664,7 +664,7 @@
             <header class="hangar-top">
                 <div class="hangar-brand">
                     <h1>Project | <span>αccelerate: Apex</span></h1>
-                    <p>Arrastra para orbitar · 15 escuderías · 14 circuitos · Pantalla dividida</p>
+                    <p>Arrastra para orbitar · 19 escuderías · 18 circuitos · Pantalla dividida</p>
                 </div>
                 <div class="hud-group">
                     <div class="radio-widget" id="hangarRadioWidget" aria-label="Radio del juego">
@@ -1085,7 +1085,7 @@
             },
             {
                 id: 'violet-dark-eye',
-                name: '14 · Ojo Violeta: Energía Oscura (Grande)',
+                name: '14 · Orbe del Abismo Violeta (Grande)',
                 fogColor: 0x07020f, roadColor: 0x120820, railColor: 0xa855f7, archColor: 0xd8b4fe,
                 fogDensity: 0.00058, speedMult: 1.3,
                 points: [
@@ -1096,6 +1096,48 @@
                 ]
             }
         ];
+
+        // Trazado con radio variable: muchas curvas sin cruzarse
+        CIRCUITS.push({
+            id: 'sakura-kaido', name: '15 · Sakura Kaidō (Mediano, muchas curvas)',
+            fogColor: 0x14081f, roadColor: 0x1b1429, railColor: 0xff8fc7, archColor: 0xfbcfe8,
+            fogDensity: 0.0009, speedMult: 1.22,
+            points: Array.from({ length: 30 }, (_, i) => {
+                const a = (i / 30) * Math.PI * 2, r = 620 + 150 * Math.sin(5 * a) + 50 * Math.sin(3 * a);
+                return [Math.round(Math.cos(a) * r - 620), Math.round(35 * Math.sin(3 * a)), Math.round(Math.sin(a) * r)];
+            })
+        });
+
+        // Doble hélice alrededor de la torre: los dos niveles se cruzan a distinta altura
+        CIRCUITS.push({
+            id: 'ivory-tower', name: '16 · Torre Ancestral de Marfil (Grande, espiral)',
+            fogColor: 0x050611, roadColor: 0xcfd6e4, railColor: 0xffffff, archColor: 0xfde68a,
+            fogDensity: 0.0005, speedMult: 1.28,
+            points: Array.from({ length: 32 }, (_, i) => {
+                const a = (i / 32) * Math.PI * 4, r = 520 + 170 * Math.cos(a / 2);
+                return [Math.round(Math.cos(a) * r - 690), Math.round(220 * Math.sin(a / 2)), Math.round(Math.sin(a) * r)];
+            })
+        });
+
+        CIRCUITS.push({
+            id: 'astral-realm', name: '17 · Santuario Ancestral: La Ballena Cósmica (Grande)',
+            fogColor: 0x04080d, roadColor: 0x151a1f, railColor: 0xc8943c, archColor: 0x5eead4,
+            fogDensity: 0.0005, speedMult: 1.27,
+            points: Array.from({ length: 36 }, (_, i) => {
+                const a = (i / 36) * Math.PI * 2, r = 760 + 190 * Math.cos(3 * a) + 70 * Math.sin(5 * a);
+                return [Math.round(Math.cos(a) * r - 950), Math.round(130 * Math.sin(2 * a)), Math.round(Math.sin(a) * r)];
+            })
+        });
+
+        CIRCUITS.push({
+            id: 'nuclear-star', name: '18 · Estrella Nuclear: Dragón del Abismo (Grande, caótico)',
+            fogColor: 0x020617, roadColor: 0x0a1330, railColor: 0x3b82f6, archColor: 0x7dd3fc,
+            fogDensity: 0.00055, speedMult: 1.33,
+            points: Array.from({ length: 44 }, (_, i) => {
+                const a = (i / 44) * Math.PI * 2, r = 780 + 160 * Math.sin(5 * a) + 110 * Math.cos(8 * a);
+                return [Math.round(Math.cos(a) * r - 890), Math.round(140 * Math.sin(3 * a) + 55 * Math.sin(7 * a)), Math.round(Math.sin(a) * r)];
+            })
+        });
 
         const RADIO_TRACKS = [
             { title: 'Akira Complex - EZ Mode', src: 'musica/Akira Complex - EZ Mode.mp3' },
@@ -1294,7 +1336,7 @@
                 code: '12',
                 name: 'Helios Corona',
                 team: 'Corona Racing',
-                role: 'Núcleo solar rodeado por una corona de pétalos giratorios. Turbo de larga duración.',
+                role: 'Interceptor solar deportivo: proa afilada, alas en delta, canards y dos grandes propulsores. Turbo de larga duración.',
                 accent: '#fdba74',
                 hullColor: 0xfff7ed,
                 trimColor: 0xfb923c,
@@ -1302,7 +1344,7 @@
                 emissiveTrim: 0xfacc15,
                 trait: 'afterburner',
                 stats: { speed: 100, handling: 95, boost: 99 },
-                thrusterOffsets: [[-1.3, 0.0, -2.0], [1.3, 0.0, -2.0], [0, 0.0, -2.7]]
+                thrusterOffsets: [[-0.75, 0.05, -2.7], [0.75, 0.05, -2.7], [0, 0.1, -2.4]]
             },
             {
                 id: 'janus',
@@ -1351,6 +1393,38 @@
             }
         ];
 
+        SHIPS.push({
+            id: 'selene', code: '16', name: 'Selene Argéntea', team: 'Tsukikage Atelier',
+            role: 'Hipernave de plata inspirada en una grulla lunar: aguja central, alas en media luna y aro flotante.',
+            accent: '#e2e8f0', hullColor: 0xdbe2ec, trimColor: 0xf8fafc, cockpitColor: 0x0f172a, emissiveTrim: 0x93c5fd,
+            trait: 'balanced', stats: { speed: 99, handling: 98, boost: 98 },
+            thrusterOffsets: [[-0.85, 0.05, -2.3], [0.85, 0.05, -2.3], [0, 0.1, -3.0]]
+        });
+
+        SHIPS.push({
+            id: 'erebo', code: '17', name: 'Érebo Violeta', team: 'Umbral Syndicate',
+            role: 'Hipernave negra de obsidiana: hoja central, alas de guadaña hacia delante y filos de energía violeta.',
+            accent: '#a855f7', hullColor: 0x0c0a12, trimColor: 0xa855f7, cockpitColor: 0x1a0b2e, emissiveTrim: 0x7c3aed,
+            trait: 'agile', stats: { speed: 100, handling: 98, boost: 98 },
+            thrusterOffsets: [[-0.8, 0.05, -2.5], [0.8, 0.05, -2.5], [0, 0.15, -3.0]]
+        });
+
+        SHIPS.push({
+            id: 'koi', code: '18', name: 'Astraeon Regalia', team: 'Empyrean Fleet',
+            role: 'Crucero estelar azul medianoche: proa bifurcada, alas en X con filos dorados y núcleo de energía expuesto.',
+            accent: '#facc15', hullColor: 0x172554, trimColor: 0xfacc15, cockpitColor: 0x041022, emissiveTrim: 0xd97706,
+            trait: 'apex_recovery', stats: { speed: 98, handling: 100, boost: 98 },
+            thrusterOffsets: [[-1.25, 0.05, -2.6], [1.25, 0.05, -2.6], [0, 0.1, -2.6]]
+        });
+
+        SHIPS.push({
+            id: 'jade', code: '19', name: 'Jade Imperium', team: 'Longwei Syndicate',
+            role: 'Hipernave de jade imperial: lanza central, hojas curvas suspendidas y filigrana de oro.',
+            accent: '#10b981', hullColor: 0x047857, trimColor: 0x6ee7b7, cockpitColor: 0x022c22, emissiveTrim: 0x10b981,
+            trait: 'slipstream', stats: { speed: 99, handling: 99, boost: 98 },
+            thrusterOffsets: [[-1.7, 0.05, -2.3], [1.7, 0.05, -2.3], [0, 0.1, -2.6]]
+        });
+
         const LEGACY_SHIP_ID_MAP = {
             borealis: 'aetherion',
             borealis_leviathan: 'aetherion',
@@ -1383,6 +1457,18 @@
 
         function renderTeamLogo(ship) {
             const c = ship?.accent || '#00e5ff';
+            if (ship?.id === 'selene') {
+                return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L13.5 14L12 22L10.5 14Z M11 13C6 13 3 9 2 4C5 9 8 10 11 9 M13 13C18 13 21 9 22 4C19 9 16 10 13 9" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+            }
+            if (ship?.id === 'erebo') {
+                return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L14 15L12 22L10 15Z M10 16C4 15 2 9 6 3C6 9 8 11 11 11 M14 16C20 15 22 9 18 3C18 9 16 11 13 11" fill="none" stroke="${c}" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
+            }
+            if (ship?.id === 'koi') {
+                return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2V13M15 2V13M9 13H15L13 21H11Z M9 11L2 6L5 16L11 18M15 11L22 6L19 16L13 18" fill="none" stroke="${c}" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
+            }
+            if (ship?.id === 'jade') {
+                return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L14 12L12 22L10 12Z M7 4C2 9 3 17 9 20C6 15 6 9 7 4Z M17 4C22 9 21 17 15 20C18 15 18 9 17 4Z" fill="none" stroke="${c}" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
+            }
             if (ship?.id === 'kintsugi') {
                 return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L21 19H3L12 3Z" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><path d="M12 3L10 11L14 14L12 19" fill="none" stroke="#fef3c7" stroke-width="1.5" stroke-linecap="round"/></svg>`;
             }
@@ -1766,21 +1852,20 @@
                 addPart(new THREE.BoxGeometry(0.5, 0.2, 1.6), hullMat, [0, 0, -1.6]);
                 canopy([0, 0.48, 0.25], [0.8, 0.55, 1.35]);
             } else if (shipDef.id === 'helios') {
-                addPart(new THREE.SphereGeometry(0.95, 20, 14), hullMat, [0, 0.05, 0.3], [0, 0, 0], [1, 0.8, 1.25]);
-                addPart(new THREE.ConeGeometry(0.5, 2.6, 8), trimMat, [0, 0.05, 2.6], [Math.PI / 2, 0, 0]);
-                body(0.4, 0.55, 1.8, 8, hullMat, [0, 0.0, -1.3]);
-                [-1, 1].forEach((side) => {
-                    addPart(new THREE.BoxGeometry(1.5, 0.12, 0.4), trimMat, [side * 0.9, 0, -0.8]);
-                    body(0.22, 0.34, 1.4, 8, hullMat, [side * 1.3, 0, -1.2]);
+                // Interceptor solar: proa de dardo, alas en delta, canards y doble deriva
+                const sun = glow(0xfacc15, 0.9);
+                addPart(new THREE.ConeGeometry(0.6, 4.6, 6), hullMat, [0, 0.08, 2.0], [Math.PI / 2, 0, 0], [1.1, 1, 0.55]);
+                body(0.66, 0.5, 2.6, 6, hullMat, [0, 0.08, -1.5], [1.2, 1, 0.6]);
+                [-1, 1].forEach((s) => {
+                    plate([[0.5, 1.0], [1.3, -0.3], [3.5, -2.1], [3.6, -2.8], [1.5, -2.3], [0.5, -2.4]].map(([x, z]) => [s * x, z]), 0.1, hullMat, [0, 0, 0]);
+                    plate([[0.35, 2.7], [1.6, 1.8], [1.6, 1.45], [0.4, 1.8]].map(([x, z]) => [s * x, z]), 0.06, trimMat, [0, 0.1, 0]);
+                    plate([[0, 0], [0.14, -1.0], [0.04, -1.5], [-0.08, -1.3]].map(([x, z]) => [s * x, z]), 0.06, trimMat, [s * 1.15, 0.62, -1.3], [0, 0, s * 1.05]);
+                    body(0.34, 0.44, 2.4, 10, trimMat, [s * 0.75, 0.05, -1.5]);
+                    addPart(new THREE.TorusGeometry(0.42, 0.07, 8, 24), sun, [s * 0.75, 0.05, -2.7]);
+                    addPart(new THREE.BoxGeometry(0.07, 0.05, 2.9), sun, [s * 1.9, 0.09, -1.2], [0, -s * 0.9, 0]);
+                    addPart(new THREE.BoxGeometry(0.07, 0.05, 3.2), sun, [s * 0.34, 0.4, 0.7]);
                 });
-                canopy([0, 0.72, 0.55], [0.8, 0.5, 1.4]);
-                spinner([0, 0.05, -0.1], (g) => {
-                    g.add(new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.07, 6, 40), glow(0xfacc15, 0.9)));
-                    for (let n = 0; n < 8; n++) {
-                        const a = n * Math.PI / 4, petal = new THREE.Mesh(new THREE.ConeGeometry(0.3, 1.25, 4), n % 2 ? trimMat : glow(0xfacc15, 0.8));
-                        petal.position.set(Math.cos(a) * 2.05, Math.sin(a) * 2.05, 0); petal.rotation.z = a - Math.PI / 2; petal.scale.z = 0.3; g.add(petal);
-                    }
-                });
+                canopy([0, 0.46, 0.7], [0.6, 0.36, 1.8]);
             } else if (shipDef.id === 'janus') {
                 [-1, 1].forEach((side) => {
                     body(0.3, 0.5, 3.6, 10, hullMat, [side * 1.9, 0, -0.4]);
@@ -1793,6 +1878,70 @@
                 addPart(new THREE.SphereGeometry(0.65, 14, 10), hullMat, [0, 0.55, 0.2], [0, 0, 0], [0.9, 0.75, 2.0]);
                 body(0.28, 0.36, 1.2, 8, trimMat, [0, 0.4, -0.95]);
                 canopy([0, 0.9, 0.65], [0.65, 0.5, 1.4]);
+            } else if (shipDef.id === 'jade') {
+                // Jade imperial: lanza central, hojas curvas suspendidas y oro
+                const gold = glow(0xe7b94c, 0.55), light = glow(0x6ee7b7, 1);
+                const stone = new THREE.MeshStandardMaterial({ color: 0x0f9f74, emissive: 0x064e3b, emissiveIntensity: 0.6, metalness: 0.45, roughness: 0.14, flatShading: true });
+                addPart(new THREE.OctahedronGeometry(1, 1), stone, [0, 0.12, 0.6], [0, 0, 0], [0.6, 0.45, 3.6]);
+                addPart(new THREE.ConeGeometry(0.16, 1.6, 4), gold, [0, 0.12, 4.6], [Math.PI / 2, 0, 0]);
+                [-1, 1].forEach((s) => {
+                    const blade = [[1.3, 2.9], [2.6, 1.5], [3.0, -0.5], [2.4, -2.3], [1.2, -3.2], [1.8, -1.7], [2.0, -0.2], [1.8, 1.4]];
+                    plate(blade.map(([x, z]) => [s * x, z]), 0.2, stone, [0, 0.05, 0], [0, 0, s * 0.14]);
+                    addPart(new THREE.BoxGeometry(1.7, 0.09, 0.22), gold, [s * 1.15, 0.08, -0.4], [0, s * 0.35, 0]);
+                    body(0.22, 0.34, 1.8, 6, stone, [s * 1.7, 0.05, -1.5]);
+                    addPart(new THREE.TorusGeometry(0.34, 0.06, 6, 6), gold, [s * 1.7, 0.05, -2.35]);
+                    addPart(new THREE.OctahedronGeometry(0.24, 0), light, [s * 1.1, 0.45, 2.3], [0, 0, 0], [0.7, 0.7, 2.2]);
+                });
+                canopy([0, 0.55, 0.5], [0.5, 0.36, 1.6]);
+                spinner([0, 0.12, -2.2], (g) => { g.add(new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.08, 8, 8), gold)); g.add(new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.04, 8, 32), light)); });
+            } else if (shipDef.id === 'koi') {
+                // Crucero estelar: proa bifurcada, alas en X, motores y núcleo expuesto
+                const core = glow(0x67e8f9, 1), gold = glow(0xfacc15, 0.6);
+                [-1, 1].forEach((s) => {
+                    addPart(new THREE.BoxGeometry(0.34, 0.34, 3.6), hullMat, [s * 0.55, 0.1, 1.7]);
+                    addPart(new THREE.ConeGeometry(0.25, 1.5, 4), gold, [s * 0.55, 0.1, 4.2], [Math.PI / 2, 0, 0]);
+                    [1, -1].forEach((v) => plate([[0.4, 0.2], [3.2, -1.6], [3.5, -2.8], [2.4, -2.2], [0.4, -1.5]].map(([x, z]) => [s * x, z]), 0.08, hullMat, [0, 0.1, 0], [0, 0, s * v * 0.32]));
+                    body(0.26, 0.4, 2.6, 8, hullMat, [s * 1.25, 0.05, -1.3]);
+                    addPart(new THREE.TorusGeometry(0.4, 0.07, 8, 24), core, [s * 1.25, 0.05, -2.6]);
+                    addPart(new THREE.BoxGeometry(0.06, 0.06, 3.0), core, [s * 0.74, 0.1, 1.6]);
+                });
+                body(0.45, 0.75, 3.0, 6, hullMat, [0, 0.1, -0.9], [1, 1, 0.7]);
+                addPart(new THREE.BoxGeometry(0.16, 1.3, 1.1), hullMat, [0, 0.95, -1.8], [-0.45, 0, 0]);
+                canopy([0, 0.58, -0.1], [0.6, 0.4, 1.5]);
+                spinner([0, 0.1, 1.6], (g) => { g.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.3, 0), core)); g.add(new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.035, 6, 4), gold)); });
+            } else if (shipDef.id === 'erebo') {
+                // Guadaña de obsidiana: hoja central y alas curvas hacia delante
+                const obsidian = new THREE.MeshStandardMaterial({ color: 0x0c0a12, emissive: 0x160a2a, emissiveIntensity: 0.6, metalness: 0.7, roughness: 0.18, flatShading: true });
+                const violet = glow(0xa855f7, 1);
+                addPart(new THREE.OctahedronGeometry(1, 0), obsidian, [0, 0.12, 0.5], [0, 0, 0], [0.75, 0.45, 4.0]);
+                addPart(new THREE.BoxGeometry(0.07, 0.07, 5.6), violet, [0, 0.55, 0.3]);
+                [-1, 1].forEach((s) => {
+                    const scythe = [[0.3, -0.4], [1.8, -0.5], [2.6, 0.5], [2.5, 2.0], [1.9, 3.3], [3.3, 2.0], [3.6, 0.0], [2.8, -1.7], [1.3, -2.3], [0.3, -1.6]];
+                    plate(scythe.map(([x, z]) => [s * x, z]), 0.14, obsidian, [0, 0, 0], [0, 0, s * 0.08]);
+                    addPart(new THREE.OctahedronGeometry(0.4, 0), obsidian, [s * 0.95, 0.05, -1.7], [0, 0, 0], [0.8, 0.8, 3.0]);
+                    plate([[0, 0.3], [s * 0.12, -1.3], [0, -1.7]], 0.9, obsidian, [s * 0.9, 0.6, -1.4], [0, 0, -s * 0.5]);
+                });
+                canopy([0, 0.46, 0.8], [0.55, 0.36, 1.8]);
+                spinner([0, 0.15, -2.6], (g) => [0, 1].forEach((i) => {
+                    const arc = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.07, 8, 32, Math.PI * 0.7), violet); arc.rotation.z = i * Math.PI; g.add(arc);
+                }));
+            } else if (shipDef.id === 'selene') {
+                // Grulla lunar: aguja de plata, alas curvas en capas y aro flotante
+                const silver = new THREE.MeshStandardMaterial({ color: 0xdbe2ec, emissive: 0x334155, emissiveIntensity: 0.35, metalness: 0.62, roughness: 0.16, flatShading: true });
+                const moon = glow(0x93c5fd, 0.9);
+                addPart(new THREE.OctahedronGeometry(1, 1), silver, [0, 0.12, 0.6], [0, 0, 0], [0.55, 0.42, 3.9]);
+                [-1, 1].forEach((s) => {
+                    const wing = [[0.3, 0.9], [1.6, 0.6], [2.8, -0.2], [3.7, -1.5], [4.1, -3.1], [3.0, -1.9], [1.8, -1.2], [0.3, -1.1]];
+                    plate(wing.map(([x, z]) => [s * x, z]), 0.07, silver, [0, 0.05, 0], [0, 0, s * 0.2]);
+                    plate([[0.3, -0.9], [1.5, -1.7], [2.2, -3.2], [1.0, -2.4], [0.3, -2.0]].map(([x, z]) => [s * x, z]), 0.05, silver, [0, 0.3, 0], [0, 0, s * 0.42]);
+                    const ribbon = new THREE.CatmullRomCurve3([[0.15, 0.3, 3.0], [0.75, 0.45, 0.8], [0.9, 0.15, -1.2], [0.85, 0.05, -2.3]].map(([x, y, z]) => new THREE.Vector3(s * x, y, z)));
+                    addPart(new THREE.TubeGeometry(ribbon, 30, 0.05, 6, false), moon);
+                });
+                canopy([0, 0.48, 0.9], [0.55, 0.38, 1.9]);
+                spinner([0, 0.15, -2.1], (g) => {
+                    g.add(new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.05, 8, 48), moon));
+                    [0, 1, 2].forEach((i) => { const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), silver); const a = i * Math.PI * 2 / 3; gem.position.set(Math.cos(a) * 1.05, Math.sin(a) * 1.05, 0); g.add(gem); });
+                });
             } else if (shipDef.id === 'aurelia' || shipDef.id === 'vantor') {
                 // Casco continuo: secciones elípticas [z, semiancho, semialto, y] unidas en una sola superficie
                 const skin = new THREE.MeshStandardMaterial({ color: shipDef.hullColor, metalness: 0.62, roughness: 0.2, side: THREE.DoubleSide });
@@ -2027,6 +2176,398 @@
             };
 
             switch (circuit.id) {
+                case 'nuclear-star': {
+                    overlay((g) => { [0, 1].forEach((k) => strokePath(g, k ? '#7dd3fc' : '#2563eb', 6, Array.from({ length: 9 }, (_, i) => [70 + k * 116 + (i % 8 ? Math.sin(i * 2.9 + k) * 36 : 0), i * 32]))); circle(g, 128, 128, 22, '#e0f2fe', 5); }, 44, 0.5);
+                    const light = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+                    const rnd = (i) => { const v = Math.sin(i * 37.9) * 43758.5453; return v - Math.floor(v); };
+                    const mid = new THREE.Vector3(-890, 220, 0);
+                    // Estrella nuclear azul: núcleo, halos, chorros polares y campo magnético
+                    const star = new THREE.Group(); star.position.copy(mid); trackGroup.add(star);
+                    add(star, new THREE.SphereGeometry(105, 40, 30), new THREE.MeshBasicMaterial({ color: 0xdbeafe, fog: false }));
+                    [[125, 0x60a5fa, 0.5], [155, 0x2563eb, 0.28], [200, 0x1d4ed8, 0.14]].forEach(([r, color, o], i) => ud.pulseDecor.push({ obj: add(star, new THREE.SphereGeometry(r, 32, 24), light(color, o)), phase: i, amount: 0.07 }));
+                    const shell = new THREE.Group(); star.add(shell);
+                    add(shell, new THREE.IcosahedronGeometry(137, 2), new THREE.MeshBasicMaterial({ color: 0x93c5fd, wireframe: true, transparent: true, opacity: 0.4, fog: false }));
+                    ud.spinDecor.push({ obj: shell, speed: 1.4, axis: 'y' });
+                    [1, -1].forEach((v) => add(star, new THREE.ConeGeometry(55, 800, 20, 1, true), light(0x60a5fa, 0.3), 0, v * 500, 0, v > 0 ? Math.PI : 0));
+                    const field = new THREE.Group(); star.add(field);
+                    for (let k = 0; k < 8; k++) { const loop = add(field, new THREE.TorusGeometry(190 + (k % 3) * 35, 1.6, 6, 72), light(0x38bdf8, 0.55)); loop.rotation.set(rnd(k) * 3, rnd(k + 8) * 3, rnd(k + 16) * 3); }
+                    ud.spinDecor.push({ obj: field, speed: -0.5, axis: 'y' });
+                    // Cortinas de aurora celeste
+                    for (let k = 0; k < 8; k++) {
+                        const geo = new THREE.PlaneGeometry(1300, 300, 60, 4), p = geo.attributes.position;
+                        for (let v = 0; v < p.count; v++) p.setZ(v, Math.sin(p.getX(v) * 0.012 + k) * 80);
+                        const a = k * Math.PI / 4, curtain = add(trackGroup, geo, light(k % 2 ? 0x7dd3fc : 0x22d3ee, 0.16), mid.x + Math.cos(a) * 1450, 520 + (k % 3) * 80, Math.sin(a) * 1450);
+                        curtain.rotation.y = -a + Math.PI / 2;
+                        ud.pulseDecor.push({ obj: curtain, phase: k, amount: 0.12 });
+                    }
+                    // Nebulosa
+                    for (let i = 0; i < 36; i++) {
+                        const cloud = createDarkCloudSprite(['rgba(37, 99, 235, 0.7)', 'rgba(34, 211, 238, 0.55)', 'rgba(129, 140, 248, 0.55)'][i % 3], 'rgba(15, 23, 80, 0.15)'), a = i / 36 * Math.PI * 2;
+                        cloud.material.fog = false; cloud.material.blending = THREE.AdditiveBlending; cloud.material.opacity = 0.45;
+                        cloud.position.set(mid.x + Math.cos(a) * (1700 + (i % 3) * 300), -350 + (i % 5) * 230, Math.sin(a) * (1700 + (i % 3) * 300));
+                        cloud.scale.set(950, 620, 1); trackGroup.add(cloud);
+                    }
+                    // Dragón negro ancestral enroscado alrededor de la estrella
+                    const scale = new THREE.MeshStandardMaterial({ color: 0x08090d, emissive: 0x0a1026, metalness: 0.75, roughness: 0.3, flatShading: true, fog: false });
+                    const horn = new THREE.MeshStandardMaterial({ color: 0x1f2433, emissive: 0x172554, metalness: 0.6, roughness: 0.4, flatShading: true, fog: false });
+                    const fire = light(0x38bdf8, 0.95), ball = new THREE.IcosahedronGeometry(1, 1), cone = new THREE.ConeGeometry(1, 1, 5);
+                    const part = (parent, geo, mat, pos, size, rot = [0, 0, 0]) => { const m = add(parent, geo, mat, ...pos); m.scale.set(...size); m.rotation.set(...rot); return m; };
+                    const head = new THREE.Group(); trackGroup.add(head);
+                    part(head, ball, scale, [0, 5, 0], [24, 19, 30]); part(head, cone, scale, [0, 3, 40], [15, 50, 10], [Math.PI / 2, 0, 0]);
+                    const jaw = new THREE.Group(); head.add(jaw); part(jaw, cone, horn, [0, -12, 32], [12, 46, 5], [Math.PI / 2, 0, 0]);
+                    [-1, 1].forEach((k) => {
+                        part(head, ball, fire, [k * 17, 12, 20], [4, 3, 7]);
+                        part(head, cone, horn, [k * 17, 30, -28], [6, 62, 6], [-1.1, 0, -k * 0.35]);
+                        part(head, cone, horn, [k * 27, 8, -22], [4, 40, 4], [-1.5, 0, -k * 0.9]);
+                    });
+                    const shape = new THREE.Shape([[0, 14], [55, 48], [140, 58], [195, 18], [140, 12], [150, -34], [105, -14], [96, -62], [62, -26], [34, -58], [0, -18]].map(([x, y]) => new THREE.Vector2(x, y)));
+                    const wingGeo = new THREE.ShapeGeometry(shape); wingGeo.rotateX(Math.PI / 2);
+                    const edgeGeo = new THREE.EdgesGeometry(wingGeo), edgeMat = new THREE.LineBasicMaterial({ color: 0x3b82f6, fog: false });
+                    const wings = [], body = [];
+                    for (let i = 1; i <= 56; i++) {
+                        const seg = new THREE.Group(); trackGroup.add(seg); body.push(seg);
+                        const r = 4 + 18 * (1 - i / 60);
+                        part(seg, ball, scale, [0, 0, 0], [r, r * 0.9, 14]);
+                        if (i % 2) part(seg, cone, i % 4 === 1 ? fire : horn, [0, r + 6, -2], [3, r * 1.3, 5], [-0.6, 0, 0]);
+                        if (i === 10) [-1, 1].forEach((k) => {
+                            const wing = new THREE.Group(); wing.position.set(k * r * 0.7, 5, 0); wing.scale.x = k; seg.add(wing);
+                            add(wing, wingGeo, scale.clone()).material.side = THREE.DoubleSide;
+                            wing.add(new THREE.LineSegments(edgeGeo, edgeMat)); wings.push({ wing, side: k });
+                        });
+                    }
+                    const path = (a) => new THREE.Vector3(mid.x + Math.cos(a) * 330, mid.y + Math.sin(a * 3) * 110, mid.z + Math.sin(a) * 330);
+                    const fly = (tSec) => {
+                        [head, ...body].forEach((o, i) => { const a = tSec * 0.16 - i * 0.052; o.position.copy(path(a)); o.lookAt(path(a + 0.04)); });
+                        jaw.rotation.x = 0.2 + Math.sin(tSec * 1.4) * 0.14;
+                        wings.forEach((w) => { w.wing.rotation.z = w.side * (0.15 + Math.sin(tSec * 1.8) * 0.4); });
+                    };
+                    fly(0); ud.updaters.push(fly);
+                    // Fragmentos de materia y arcos de plasma junto a la pista
+                    const rock = solid(0x172554, 0x1d4ed8), chunk = new THREE.DodecahedronGeometry(1, 0), arc = new THREE.TorusGeometry(W + 8, 0.8, 6, 32, Math.PI * 1.2);
+                    for (let i = 0; i < 90; i++) {
+                        const g = gate(i / 90, (i % 2 ? 1 : -1) * (W + 12 + rnd(i) * 45), -10 + rnd(i + 90) * 45);
+                        add(g, chunk, rock).scale.set(2 + rnd(i + 200) * 4, 3 + rnd(i + 300) * 9, 2 + rnd(i + 400) * 4);
+                        spin(g.children[0], (rnd(i + 500) - 0.5) * 3);
+                    }
+                    for (let i = 0; i < 18; i++) add(gate((i + 0.5) / 18, 0, 3), arc, light(i % 2 ? 0x60a5fa : 0x7dd3fc, 0.8), 0, 0, 0, rnd(i + 40) * 6);
+                    // Campo de rocas (instanciado, para que no pese) con chispas de energía
+                    const rockGeo = new THREE.DodecahedronGeometry(1, 0);
+                    const field2 = new THREE.InstancedMesh(rockGeo, new THREE.MeshStandardMaterial({ color: 0x26324f, emissive: 0x0c1a4a, roughness: 0.85, flatShading: true, fog: false }), 650);
+                    const dummy = new THREE.Object3D(), sparks = [];
+                    let placedRocks = 0;
+                    for (let i = 0; i < 1400 && placedRocks < 650; i++) {
+                        const f = frame(rnd(i + 1000)), side = rnd(i + 2000) > 0.5 ? 1 : -1;
+                        const size = 3 + Math.pow(rnd(i + 3000), 3) * 24;
+                        const p = f.pt.clone().addScaledVector(f.right, side * (W + size * 2 + 6 + rnd(i + 4000) * 260));
+                        p.y += -90 + rnd(i + 5000) * 200;
+                        if (distanceToTrack(p, samples) < W + size * 1.6 + 8) continue;
+                        dummy.position.copy(p); dummy.rotation.set(rnd(i) * 6, rnd(i + 1) * 6, rnd(i + 2) * 6);
+                        dummy.scale.set(size, size * (0.6 + rnd(i + 3) * 0.7), size * (0.7 + rnd(i + 4) * 0.5)); dummy.updateMatrix();
+                        field2.setMatrixAt(placedRocks++, dummy.matrix);
+                        for (let k = 0; k < 6; k++) {
+                            const a = rnd(i * 7 + k) * Math.PI * 2, r = size * (1.35 + rnd(i * 11 + k));
+                            sparks.push(p.x + Math.cos(a) * r, p.y + (rnd(i * 13 + k) - 0.5) * size * 2, p.z + Math.sin(a) * r);
+                        }
+                    }
+                    field2.count = placedRocks; field2.frustumCulled = false; trackGroup.add(field2);
+                    const points = (data, color, size) => {
+                        const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(data, 3));
+                        const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color, size, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+                        trackGroup.add(pts); return pts;
+                    };
+                    const glints = points(sparks, 0x7dd3fc, 2.6);
+                    // Corrientes de energía que acompañan la pista
+                    const flow = [];
+                    for (let i = 0; i < 3000; i++) {
+                        const f = frame(i / 3000), a = i * 0.21 + (i % 3) * 2.1, r = W + 10 + rnd(i + 7000) * 6;
+                        const p = f.pt.clone().addScaledVector(f.right, Math.cos(a) * r).addScaledVector(f.normal, Math.sin(a) * r);
+                        flow.push(p.x, p.y, p.z);
+                    }
+                    const stream = points(flow, 0x38bdf8, 1.8);
+                    ud.updaters.push((tSec) => { glints.material.opacity = 0.55 + 0.4 * Math.sin(tSec * 3.2); stream.material.opacity = 0.6 + 0.35 * Math.sin(tSec * 5); });
+                    break;
+                }
+                case 'astral-realm': {
+                    overlay((g) => {
+                        circle(g, 128, 128, 92, '#c8943c', 5); circle(g, 128, 128, 74, '#c8943c', 2); polygon(g, 128, 128, 52, 7, '#5eead4', 3); circle(g, 128, 128, 14, '#5eead4', 6);
+                        for (let i = 0; i < 14; i++) { const t = i * Math.PI / 7; strokePath(g, '#e7c27a', 4, [[128 + Math.cos(t) * 78, 128 + Math.sin(t) * 78], [128 + Math.cos(t + 0.09) * 88, 128 + Math.sin(t + 0.09) * 88]]); }
+                    }, 46);
+                    const light = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+                    const skin = new THREE.MeshStandardMaterial({ color: 0x1e5f8a, emissive: 0x0b3a63, emissiveIntensity: 0.8, roughness: 0.5, metalness: 0.2, flatShading: true, fog: false });
+                    const belly = light(0x67e8f9, 0.35), star = light(0xe0faff, 0.95);
+                    const part = (parent, geo, mat, pos, scale = [1, 1, 1]) => { const m = add(parent, geo, mat, ...pos); m.scale.set(...scale); return m; };
+                    // La ballena: nada en círculos dentro del circuito
+                    const whale = new THREE.Group(); trackGroup.add(whale);
+                    const ball = new THREE.SphereGeometry(1, 24, 18);
+                    part(whale, ball, skin, [0, 0, 20], [62, 50, 130]);
+                    part(whale, ball, belly, [0, -18, 40], [52, 34, 100]);
+                    part(whale, new THREE.ConeGeometry(1, 1, 16), skin, [0, 4, -150], [40, 150, 30]).rotation.x = -Math.PI / 2;
+                    const flat = (pts) => { const geo = new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, z)))); geo.rotateX(Math.PI / 2); return geo; };
+                    const tail = new THREE.Group(); tail.position.set(0, 6, -215); whale.add(tail);
+                    add(tail, flat([[0, 10], [55, -20], [100, -68], [40, -52], [0, -30], [-40, -52], [-100, -68], [-55, -20]]), skin);
+                    const fins = [-1, 1].map((s) => {
+                        const f = new THREE.Group(); f.position.set(s * 52, -16, 45); whale.add(f);
+                        add(f, flat([[0, 20], [s * 80, -5], [s * 135, -70], [s * 60, -35], [0, -25]]), skin);
+                        part(whale, ball, star, [s * 50, 4, 100], [5, 5, 5]);
+                        return { f, s };
+                    });
+                    for (let i = 0; i < 60; i++) {
+                        const z = -90 + (i % 20) * 10, a = 0.5 + (i % 3) * 0.45, k = Math.sqrt(1 - ((z - 20) / 130) ** 2), s = i % 2 ? 1 : -1;
+                        part(whale, ball, star, [s * Math.sin(a) * 62 * k, Math.cos(a) * 50 * k, z], [2, 2, 2]);
+                    }
+                    const swim = (tSec) => {
+                        const at = (a) => new THREE.Vector3(-950 + Math.cos(a) * 270, 250 + Math.sin(a * 3) * 40, Math.sin(a) * 270);
+                        const a = tSec * 0.09;
+                        whale.position.copy(at(a)); whale.lookAt(at(a + 0.05));
+                        tail.rotation.x = Math.sin(tSec * 1.6) * 0.35;
+                        fins.forEach(({ f, s }) => { f.rotation.z = s * Math.sin(tSec * 1.1) * 0.28; });
+                    };
+                    swim(0); ud.updaters.push(swim);
+                    const stone = solid(0x4a4f4a, 0x11201c), dark = solid(0x1b1e22, 0x07100f), bronze = solid(0x8a6328, 0x3f2706), jade = lit(0x5eead4), amber = lit(0xffb84d);
+                    // Glifos tallados (símbolos inventados)
+                    const rnd = (i) => { const v = Math.sin(i * 63.7) * 43758.5453; return v - Math.floor(v); };
+                    const glyphs = [0, 1, 2, 3].map((n) => {
+                        const c = document.createElement('canvas'); c.width = 128; c.height = 512;
+                        const g = c.getContext('2d'); g.shadowColor = '#5eead4'; g.shadowBlur = 10;
+                        for (let row = 0; row < 5; row++) {
+                            const y = 56 + row * 100, k = n * 7 + row;
+                            circle(g, 64, y, 14 + rnd(k) * 16, '#9ff5e2', 5);
+                            strokePath(g, '#9ff5e2', 5, [[24 + rnd(k + 1) * 30, y - 36], [64, y - 8 + rnd(k + 2) * 30], [80 + rnd(k + 3) * 26, y - 34 + rnd(k + 4) * 60]]);
+                        }
+                        return new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false });
+                    });
+                    // Megalitos con glifos a los lados de la pista
+                    const slab = new THREE.BoxGeometry(9, 34, 5), face = new THREE.PlaneGeometry(6.5, 27), tip = new THREE.ConeGeometry(6, 9, 4);
+                    for (let i = 0; i < 44; i++) {
+                        const side = i % 2 ? 1 : -1, g = gate(i / 44, side * (W + 13 + (i % 3) * 5), -3), rock = new THREE.Group();
+                        rock.rotation.set(0, -side * 0.5, (rnd(i) - 0.5) * 0.18); g.add(rock);
+                        const k = 0.8 + rnd(i + 5) * 0.7; rock.scale.setScalar(k);
+                        add(rock, slab, i % 4 ? stone : dark, 0, 17); add(rock, tip, stone, 0, 38.5); add(rock, face, glyphs[i % 4], 0, 17, 2.7);
+                    }
+                    // Grandes anillos de piedra, rotos y antiguos
+                    const arc = new THREE.TorusGeometry(W + 17, 3.6, 5, 20, Math.PI * 0.56), inlay = new THREE.TorusGeometry(W + 12, 0.45, 6, 64), shard = new THREE.DodecahedronGeometry(3.4, 0);
+                    for (let i = 0; i < 9; i++) {
+                        const g = gate((i + 0.5) / 9, 0, 4), runes = new THREE.Group(); g.add(runes);
+                        [0, 1, 2].forEach((k) => add(g, arc, stone, 0, 0, 0, k * Math.PI * 2 / 3 + i));
+                        add(runes, inlay, light(i % 2 ? 0xffb84d : 0x5eead4, 0.7));
+                        for (let k = 0; k < 6; k++) { const t = k * Math.PI / 3; add(runes, shard, dark, Math.cos(t) * (W + 26), Math.sin(t) * (W + 26)); }
+                        spin(runes, i % 2 ? 0.18 : -0.18);
+                    }
+                    // Templos escalonados flotantes con haces de luz
+                    const tier = new THREE.BoxGeometry(1, 16, 1), root = new THREE.ConeGeometry(75, 130, 5), beam = new THREE.CylinderGeometry(5, 12, 420, 10, 1, true), eye = new THREE.OctahedronGeometry(13, 0);
+                    for (let i = 0; i < 10; i++) {
+                        const g = gate(i / 10, (i % 2 ? 1 : -1) * (W + 150 + (i % 3) * 60), -20 + (i % 4) * 25);
+                        [110, 82, 56, 32].forEach((w, k) => { add(g, tier, k % 2 ? dark : stone, 0, k * 17).scale.set(w, 1, w); add(g, tier, bronze, 0, k * 17 + 9).scale.set(w + 4, 0.12, w + 4); });
+                        add(g, root, dark, 0, -73, 0, Math.PI); add(g, beam, light(i % 2 ? 0xffb84d : 0x5eead4, 0.16), 0, 275);
+                        spin(add(g, eye, i % 2 ? amber : jade, 0, 86), 0.7);
+                    }
+                    // Gran sello astral en el vacío, alrededor de la ballena
+                    const seal = new THREE.Group(); seal.position.set(-950, 250, 0); seal.rotation.x = Math.PI / 2; trackGroup.add(seal);
+                    [[345, 4, 0.05], [400, 1.6, -0.08], [455, 3, 0.03]].forEach(([r, tube, speed], n) => {
+                        const ring = new THREE.Group(); seal.add(ring);
+                        add(ring, new THREE.TorusGeometry(r, tube, 6, 120), light(n === 1 ? 0x5eead4 : 0xc8943c, 0.55));
+                        for (let k = 0; k < 12; k++) { const t = k * Math.PI / 6; add(ring, new THREE.PlaneGeometry(14, 56), glyphs[(k + n) % 4], Math.cos(t) * r, Math.sin(t) * r, 0, t + Math.PI / 2); }
+                        spin(ring, speed);
+                    });
+                    // Nebulosas y brasas del santuario
+                    for (let i = 0; i < 22; i++) {
+                        const cloud = createDarkCloudSprite(i % 2 ? 'rgba(13, 148, 136, 0.55)' : 'rgba(180, 105, 30, 0.45)', 'rgba(20, 30, 60, 0.15)'), t = i / 22 * Math.PI * 2;
+                        cloud.material.fog = false; cloud.material.blending = THREE.AdditiveBlending;
+                        cloud.position.set(-950 + Math.cos(t) * 1900, -150 + (i % 5) * 190, Math.sin(t) * 1900); cloud.scale.set(900, 560, 1); trackGroup.add(cloud);
+                    }
+                    const embers = [];
+                    for (let i = 0; i < 1600; i++) { const f = frame(i / 1600), p = f.pt.clone().addScaledVector(f.right, (Math.random() - 0.5) * 260); embers.push(p.x, p.y - 20 + Math.random() * 170, p.z); }
+                    const emberGeo = new THREE.BufferGeometry(); emberGeo.setAttribute('position', new THREE.Float32BufferAttribute(embers, 3));
+                    trackGroup.add(new THREE.Points(emberGeo, new THREE.PointsMaterial({ color: 0xffc56b, size: 1.5, transparent: true, opacity: 0.8 })));
+                    break;
+                }
+                case 'ivory-tower': {
+                    overlay((g) => { polygon(g, 128, 128, 78, 8, '#64748b', 5); polygon(g, 128, 128, 42, 4, '#b08d3c', 5); strokePath(g, '#64748b', 6, [[14, 0], [14, 256]]); strokePath(g, '#64748b', 6, [[242, 0], [242, 256]]); }, 40);
+                    const white = (color, emissive) => new THREE.MeshStandardMaterial({ color, emissive, emissiveIntensity: 0.5, metalness: 0.15, roughness: 0.55, flatShading: true, fog: false });
+                    const marble = white(0xf1f5f9, 0x64748b), shade = white(0xcbd5e1, 0x334155), gold = white(0xfde68a, 0xb45309), glowW = new THREE.MeshBasicMaterial({ color: 0xfffbe8, fog: false });
+                    const tower = new THREE.Group(); tower.position.set(-690, 0, 0); trackGroup.add(tower);
+                    // Once pisos que se estrechan, con columnas, cornisas y ventanas
+                    const column = new THREE.CylinderGeometry(4, 5, 82, 8), windowGeo = new THREE.BoxGeometry(9, 30, 3);
+                    for (let floor = 0; floor < 11; floor++) {
+                        const y = -520 + floor * 110, r = 165 - floor * 9;
+                        add(tower, new THREE.CylinderGeometry(r * 0.72, r * 0.76, 96, 8), shade, 0, y);
+                        add(tower, new THREE.CylinderGeometry(r * 1.08, r, 14, 8), marble, 0, y + 55);
+                        add(tower, new THREE.TorusGeometry(r * 1.08, 2, 6, 8), gold, 0, y + 63).rotation.x = Math.PI / 2;
+                        for (let k = 0; k < 8; k++) {
+                            const a = k * Math.PI / 4;
+                            add(tower, column, marble, Math.cos(a) * r * 0.92, y + 7, Math.sin(a) * r * 0.92);
+                            const b = a + Math.PI / 8, w = add(tower, windowGeo, glowW, Math.cos(b) * r * 0.7, y + 4, Math.sin(b) * r * 0.7);
+                            w.rotation.y = Math.PI / 2 - b;
+                        }
+                    }
+                    // Aguja, cristal de la cima y base suspendida en el vacío
+                    add(tower, new THREE.ConeGeometry(70, 260, 8), marble, 0, 760);
+                    add(tower, new THREE.ConeGeometry(150, 320, 8), shade, 0, -735).rotation.x = Math.PI;
+                    spin(add(tower, new THREE.OctahedronGeometry(38, 0), glowW, 0, 940), 0.6);
+                    // Anillos celestiales y rocas rúnicas orbitando
+                    [[250, -180], [215, 230], [120, 940]].forEach(([r, y], i) => {
+                        const ring = new THREE.Group(); ring.position.y = y; ring.rotation.x = Math.PI / 2; tower.add(ring);
+                        add(ring, new THREE.TorusGeometry(r, 2.4, 8, 96), i === 1 ? glowW : gold);
+                        for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; add(ring, new THREE.OctahedronGeometry(10, 0), marble, Math.cos(a) * r, Math.sin(a) * r); }
+                        spin(ring, i % 2 ? -0.12 : 0.12);
+                    });
+                    // Arcos de mármol sobre la pista
+                    const pillar = new THREE.BoxGeometry(2.4, 22, 2.4), arch = new THREE.TorusGeometry(W + 4, 1.3, 6, 24, Math.PI), orb = new THREE.OctahedronGeometry(2.6, 0);
+                    for (let i = 0; i < 24; i++) {
+                        const g = gate((i + 0.5) / 24);
+                        [-1, 1].forEach((k) => add(g, pillar, marble, k * (W + 4), 9));
+                        add(g, arch, marble, 0, 20); add(g, orb, gold, 0, W + 28);
+                    }
+                    const rnd = (i) => { const v = Math.sin(i * 45.17) * 43758.5453; return v - Math.floor(v); };
+                    // Escalera de caracol que rodea la torre
+                    const step = new THREE.BoxGeometry(34, 4, 12);
+                    for (let i = 0; i < 260; i++) {
+                        const y = -500 + i * 4.3, floor = Math.min(10, Math.max(0, Math.floor((y + 520) / 110))), a = i * 0.13, r = (165 - floor * 9) * 1.08 + 16;
+                        add(tower, step, i % 8 ? marble : gold, Math.cos(a) * r, y, Math.sin(a) * r).rotation.y = -a;
+                    }
+                    // Contrafuertes con pináculos y estandartes dorados
+                    const pin = new THREE.ConeGeometry(7, 46, 6), banner = new THREE.BoxGeometry(14, 52, 1.5), trim = new THREE.OctahedronGeometry(5, 0);
+                    for (let floor = 0; floor < 11; floor++) for (let k = 0; k < 8; k++) {
+                        const y = -520 + floor * 110, r = (165 - floor * 9) * 1.08, a = k * Math.PI / 4;
+                        add(tower, pin, marble, Math.cos(a) * r, y + 86, Math.sin(a) * r);
+                        add(tower, trim, glowW, Math.cos(a) * r, y + 114, Math.sin(a) * r);
+                        if (floor % 2 && k % 2 === 0) {
+                            const b = a + Math.PI / 8, flag = add(tower, banner, gold, Math.cos(b) * r * 0.98, y + 20, Math.sin(b) * r * 0.98);
+                            flag.rotation.y = Math.PI / 2 - b;
+                        }
+                    }
+                    // Islas flotantes con ruinas, lejos de la pista
+                    const rock = new THREE.ConeGeometry(70, 150, 7), deck = new THREE.CylinderGeometry(72, 70, 12, 7), ruin = new THREE.CylinderGeometry(6, 7, 1, 8), lintel = new THREE.BoxGeometry(62, 9, 14), crystal = new THREE.OctahedronGeometry(12, 0);
+                    for (let i = 0; i < 14; i++) {
+                        const a = i * Math.PI / 7, r = 930 + rnd(i) * 320, isle = new THREE.Group();
+                        isle.position.set(Math.cos(a) * r, -280 + rnd(i + 9) * 620, Math.sin(a) * r); tower.add(isle);
+                        add(isle, rock, shade, 0, -81).rotation.x = Math.PI; add(isle, deck, marble);
+                        [-38, -10, 24, 46].forEach((x, k) => { const h = 30 + rnd(i * 4 + k) * 55; add(isle, ruin, marble, x, h / 2, k % 2 ? 18 : -18).scale.y = h; });
+                        add(isle, lintel, gold, -24, 66, -4).rotation.z = 0.12;
+                        spin(add(isle, crystal, glowW, 4, 105), 0.8);
+                    }
+                    // Faroles a los dos lados de la pista
+                    const base = new THREE.CylinderGeometry(0.35, 0.6, 5, 6), flame = new THREE.OctahedronGeometry(1.1, 0);
+                    for (let i = 0; i < 100; i++) [-1, 1].forEach((k) => {
+                        const g = gate(i / 100, k * (W + 1.6)); add(g, base, gold, 0, 2.5); add(g, flame, glowW, 0, 6);
+                    });
+                    // Luna, haz de luz de la cima y polvo estelar
+                    add(tower, new THREE.SphereGeometry(190, 32, 24), white(0xe2e8f0, 0x475569), -1500, 720, -1300);
+                    const beamMat = new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+                    add(tower, new THREE.CylinderGeometry(10, 34, 900, 16, 1, true), beamMat, 0, 1390);
+                    const dust = [];
+                    for (let i = 0; i < 2200; i++) { const a = rnd(i) * Math.PI * 2, r = 200 + rnd(i + 3000) * 900; dust.push(Math.cos(a) * r, -500 + rnd(i + 6000) * 1200, Math.sin(a) * r); }
+                    const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.Float32BufferAttribute(dust, 3));
+                    const motes = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0xfff7d6, size: 3, transparent: true, opacity: 0.8, fog: false }));
+                    tower.add(motes); ud.spinDecor.push({ obj: motes, speed: 0.04, axis: 'y' });
+                    break;
+                }
+                case 'sakura-kaido': {
+                    const canvasTex = (w, h, draw) => {
+                        const c = document.createElement('canvas'); c.width = w; c.height = h;
+                        draw(c.getContext('2d'));
+                        const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t;
+                    };
+                    const panel = (parent, tex, w, h, x, y) => add(parent, new THREE.PlaneGeometry(w, h),
+                        new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false }), x, y);
+                    const font = (px) => `bold ${px}px "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif`;
+
+                    // Tramo 1: toriis rojos
+                    const red = solid(0xdc2626, 0x7f1d1d), black = solid(0x111111, 0x000000);
+                    const post = new THREE.CylinderGeometry(1.1, 1.3, 30, 10), beam = new THREE.BoxGeometry(2 * W + 14, 2.2, 2.4), cap = new THREE.BoxGeometry(2 * W + 18, 1.1, 3);
+                    for (let i = 0; i < 9; i++) {
+                        const g = gate(0.03 + i * 0.011);
+                        [-1, 1].forEach((s) => add(g, post, red, s * (W + 3), 13));
+                        add(g, beam, red, 0, 24); add(g, beam, red, 0, 29); add(g, cap, black, 0, 30.6);
+                    }
+
+                    // Letras japonesas pintadas en el asfalto, solo en algunos puntos
+                    [['加速', 0.16], ['疾走', 0.38], ['夢', 0.62], ['桜', 0.86]].forEach(([word, t]) => {
+                        const tex = canvasTex(256, 512, (c) => {
+                            c.fillStyle = '#ffd6ea'; c.font = font(210); c.textAlign = 'center'; c.textBaseline = 'middle';
+                            [...word].forEach((ch, i) => c.fillText(ch, 128, 256 + (i - (word.length - 1) / 2) * 230));
+                        });
+                        panel(gate(t), tex, 13, 30, 0, 0.3).rotation.x = -Math.PI / 2;
+                    });
+
+                    // Tramo 2: letreros de neón verticales
+                    ['東京', '夜桜', '未来', '流星', '光速', '月影'].forEach((word, i) => {
+                        const color = i % 2 ? '#67e8f9' : '#ff6fb5';
+                        const tex = canvasTex(128, 320, (c) => {
+                            c.fillStyle = 'rgba(12, 4, 24, 0.9)'; c.fillRect(0, 0, 128, 320);
+                            c.strokeStyle = color; c.lineWidth = 8; c.strokeRect(6, 6, 116, 308);
+                            c.fillStyle = color; c.shadowColor = color; c.shadowBlur = 16; c.font = font(84); c.textAlign = 'center';
+                            [...word].forEach((ch, k) => c.fillText(ch, 64, 125 + k * 130));
+                        });
+                        panel(gate(0.30 + i * 0.022), tex, 11, 28, (i % 2 ? 1 : -1) * (W + 9), 16);
+                    });
+
+                    // Gran sakura de energía en el centro del circuito
+                    const energy = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+                    const tree = new THREE.Group(); tree.position.set(-620, -40, 0); trackGroup.add(tree);
+                    const rnd = (i) => { const v = Math.sin(i * 78.233) * 43758.5453; return v - Math.floor(v); };
+                    const limb = (pts, radius, mat) => add(tree, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 32, radius, 7, false), mat);
+                    const bark = energy(0xb14cff, 0.75), vein = energy(0xffd6f5, 0.9), twig = energy(0xff6fc4, 0.75);
+                    // Tronco: tres cordones trenzados con un núcleo de luz
+                    for (let k = 0; k < 3; k++) {
+                        limb(Array.from({ length: 9 }, (_, i) => { const a = k * Math.PI * 2 / 3 + i * 0.6, r = 34 - i * 2.8; return [Math.cos(a) * r, i * 22, Math.sin(a) * r]; }), 7, bark);
+                    }
+                    limb([[0, 0, 0], [6, 60, -4], [-4, 120, 5], [0, 185, 0]], 5, vein);
+                    // Raíces y ramas, con racimos de flores en las puntas
+                    const tips = [];
+                    for (let i = 0; i < 9; i++) {
+                        const a = i * Math.PI * 2 / 9, c = Math.cos(a), z = Math.sin(a);
+                        const reach = 120 + rnd(i) * 70, h = 210 + rnd(i + 20) * 90;
+                        limb([[c * 14, 8, z * 14], [c * 60, 4, z * 60], [c * 130, -6, z * 130]], 2.4, bark);
+                        limb([[0, 140 + (i % 3) * 20, 0], [c * reach * 0.4, h - 30, z * reach * 0.4], [c * reach, h, z * reach]], 3.4, bark);
+                        limb([[c * reach * 0.4, h - 30, z * reach * 0.4], [c * reach * 0.6 - z * 35, h + 20, z * reach * 0.6 + c * 35], [c * reach * 0.8 - z * 60, h + 34, z * reach * 0.8 + c * 60]], 1.6, twig);
+                        tips.push([c * reach, h, z * reach], [c * reach * 0.8 - z * 60, h + 34, z * reach * 0.8 + c * 60]);
+                    }
+                    tips.push([0, 300, 0], [45, 275, 30], [-50, 280, -25]);
+                    const dot = canvasTex(64, 64, (c) => {
+                        const g = c.createRadialGradient(32, 32, 2, 32, 32, 30);
+                        g.addColorStop(0, '#ffffff'); g.addColorStop(0.4, '#ff9ed8'); g.addColorStop(1, 'rgba(255, 80, 200, 0)');
+                        c.fillStyle = g; c.fillRect(0, 0, 64, 64);
+                    });
+                    const cloudOfLight = (count, size, place) => {
+                        const pos = [];
+                        for (let i = 0; i < count; i++) pos.push(...place(i));
+                        const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+                        const pts = new THREE.Points(geo, new THREE.PointsMaterial({ map: dot, size, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+                        tree.add(pts); return pts;
+                    };
+                    cloudOfLight(4200, 9, (i) => {
+                        const [x, y, z] = tips[i % tips.length], a = rnd(i) * Math.PI * 2, v = rnd(i + 7000) * 2 - 1, r = 52 * Math.cbrt(rnd(i + 3000)), q = Math.sqrt(1 - v * v);
+                        return [x + r * q * Math.cos(a), y + r * v * 0.7, z + r * q * Math.sin(a)];
+                    });
+                    // Pétalos de energía que giran alrededor de la copa
+                    const swirl = cloudOfLight(700, 6, (i) => { const a = rnd(i + 11) * Math.PI * 2, r = 80 + rnd(i + 22) * 190; return [Math.cos(a) * r, 20 + rnd(i + 33) * 320, Math.sin(a) * r]; });
+                    ud.spinDecor.push({ obj: swirl, speed: 0.12, axis: 'y' });
+                    // Anillos de energía que laten en la base
+                    [[70, 0xff6fc4], [125, 0xb14cff], [185, 0x67e8f9]].forEach(([r, color], i) => {
+                        const ring = add(tree, new THREE.TorusGeometry(r, 1.6, 8, 96), energy(color, 0.7), 0, 6 + i * 3);
+                        ring.rotation.x = Math.PI / 2;
+                        ud.pulseDecor.push({ obj: ring, phase: i * 1.6, amount: 0.08 });
+                    });
+
+                    // Cerezos, faroles y pétalos
+                    const trunk = solid(0x5b3a29, 0x1c0f0a), bloom = solid(0xf9a8d4, 0xbe5a8a), lamp = lit(0xffb457);
+                    const stem = new THREE.CylinderGeometry(1, 1.8, 16, 6), crown = new THREE.IcosahedronGeometry(8, 1), lantern = new THREE.SphereGeometry(2.2, 10, 8);
+                    for (let i = 0; i < 26; i++) {
+                        const g = gate(0.64 + i * 0.008, (i % 2 ? 1 : -1) * (W + 13 + (i % 3) * 5));
+                        add(g, stem, trunk, 0, 6); add(g, crown, bloom, 0, 17); add(g, crown, bloom, 5, 13).scale.setScalar(0.65);
+                    }
+                    for (let i = 0; i < 16; i++) [-1, 1].forEach((s) => add(gate(0.46 + i * 0.01), lantern, lamp, s * (W + 3), 7).scale.y = 1.35);
+                    const petals = [];
+                    for (let i = 0; i < 1400; i++) {
+                        const f = frame(i / 1400), p = f.pt.clone().addScaledVector(f.right, (Math.random() - 0.5) * 130);
+                        petals.push(p.x, p.y + 3 + Math.random() * 55, p.z);
+                    }
+                    const petalGeo = new THREE.BufferGeometry();
+                    petalGeo.setAttribute('position', new THREE.Float32BufferAttribute(petals, 3));
+                    trackGroup.add(new THREE.Points(petalGeo, new THREE.PointsMaterial({ color: 0xffb7d5, size: 1.3, transparent: true, opacity: 0.85 })));
+                    break;
+                }
                 case 'aurora-boreal-surge': {
                     overlay((g) => ['#2dd4bf', '#38bdf8', '#a855f7'].forEach((col, k) => strokePath(g, col, 5,
                         Array.from({ length: 33 }, (_, i) => [64 + k * 64 + Math.sin((i / 32) * Math.PI * 2 + k) * 26, i * 8]))), 60, 0.12);
@@ -2307,51 +2848,46 @@
                         [[60, 0], [196, 2]].forEach(([x0, k]) => strokePath(g, '#a855f7', 5, Array.from({ length: 17 }, (_, i) => [x0 + Math.sin((i / 16) * Math.PI * 4 + k) * 24, i * 16])));
                         g.save(); g.translate(128, 128); g.scale(1, 0.55); circle(g, 0, 0, 46, '#d8b4fe', 6); circle(g, 0, 0, 16, '#f5d0fe', 10); g.restore();
                     }, 44, 0.2);
-                    // El ojo, pintado en un lienzo
-                    const c = document.createElement('canvas'); c.width = 1024; c.height = 640;
+                    // Ojo esférico: iris y venas pintados sobre toda la superficie
+                    const c = document.createElement('canvas'); c.width = 2048; c.height = 1024;
                     const g = c.getContext('2d'), noise = (i) => { const v = Math.sin(i * 57.3) * 43758.5453; return v - Math.floor(v); };
-                    const lids = () => { g.beginPath(); g.moveTo(40, 320); g.bezierCurveTo(280, 10, 744, 10, 984, 320); g.bezierCurveTo(744, 630, 280, 630, 40, 320); g.closePath(); };
-                    const disc = (r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(512, 320, r, 0, Math.PI * 2); g.fill(); };
-                    g.save(); lids(); g.clip();
-                    const sclera = g.createRadialGradient(512, 320, 120, 512, 320, 480);
-                    sclera.addColorStop(0, '#4c1d95'); sclera.addColorStop(0.55, '#1e0836'); sclera.addColorStop(1, '#05010b');
-                    g.fillStyle = sclera; g.fillRect(0, 0, 1024, 640);
-                    const iris = g.createRadialGradient(512, 320, 50, 512, 320, 215);
-                    iris.addColorStop(0, '#fdf4ff'); iris.addColorStop(0.3, '#e879f9'); iris.addColorStop(0.65, '#7e22ce'); iris.addColorStop(1, '#2e1065');
-                    disc(215, iris);
-                    for (let i = 0; i < 220; i++) {
-                        const a = noise(i) * Math.PI * 2, r0 = 70 + noise(i + 300) * 50, r1 = 140 + noise(i + 600) * 72, bend = (noise(i + 900) - 0.5) * 0.2;
-                        g.strokeStyle = i % 3 ? 'rgba(216, 180, 254, 0.55)' : 'rgba(30, 8, 54, 0.75)'; g.lineWidth = 1 + noise(i + 1200) * 4;
-                        g.beginPath(); g.moveTo(512 + Math.cos(a) * r0, 320 + Math.sin(a) * r0);
-                        g.lineTo(512 + Math.cos(a + bend) * r1, 320 + Math.sin(a + bend) * r1); g.stroke();
+                    const disc = (r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(512, 512, r, 0, Math.PI * 2); g.fill(); };
+                    g.fillStyle = '#2a0b4a'; g.fillRect(0, 0, 2048, 1024);
+                    for (let i = 0; i < 90; i++) {
+                        let x = noise(i) * 2048, y = noise(i + 100) * 1024;
+                        g.strokeStyle = i % 2 ? 'rgba(192, 132, 252, 0.55)' : 'rgba(232, 121, 249, 0.4)'; g.lineWidth = 1 + noise(i + 200) * 4;
+                        g.beginPath(); g.moveTo(x, y);
+                        for (let k = 0; k < 5; k++) { x += (noise(i * 7 + k) - 0.5) * 130; y += (noise(i * 11 + k) - 0.5) * 130; g.lineTo(x, y); }
+                        g.stroke();
                     }
-                    circle(g, 512, 320, 215, '#c084fc', 10);
-                    disc(78, '#000000'); circle(g, 512, 320, 82, '#f0abfc', 5);
-                    g.fillStyle = 'rgba(255, 255, 255, 0.9)'; g.beginPath(); g.ellipse(558, 268, 24, 16, -0.6, 0, Math.PI * 2); g.fill();
-                    g.restore();
-                    g.shadowColor = '#c084fc'; g.shadowBlur = 36; g.strokeStyle = '#a855f7'; g.lineWidth = 16; lids(); g.stroke();
-                    const eyeTex = new THREE.CanvasTexture(c);
+                    const iris = g.createRadialGradient(512, 512, 50, 512, 512, 235);
+                    iris.addColorStop(0, '#fdf4ff'); iris.addColorStop(0.3, '#e879f9'); iris.addColorStop(0.7, '#7e22ce'); iris.addColorStop(1, '#14032a');
+                    disc(235, iris);
+                    for (let i = 0; i < 240; i++) {
+                        const t = noise(i + 400) * Math.PI * 2, r0 = 80 + noise(i + 500) * 50, r1 = 150 + noise(i + 600) * 80;
+                        g.strokeStyle = i % 3 ? 'rgba(233, 213, 255, 0.55)' : 'rgba(30, 8, 54, 0.75)'; g.lineWidth = 1 + noise(i + 700) * 4;
+                        g.beginPath(); g.moveTo(512 + Math.cos(t) * r0, 512 + Math.sin(t) * r0); g.lineTo(512 + Math.cos(t) * r1, 512 + Math.sin(t) * r1); g.stroke();
+                    }
+                    g.fillStyle = '#000000'; g.beginPath(); g.ellipse(512, 512, 42, 130, 0, 0, Math.PI * 2); g.fill();
+                    g.fillStyle = 'rgba(255, 255, 255, 0.9)'; g.beginPath(); g.ellipse(566, 440, 30, 20, -0.6, 0, Math.PI * 2); g.fill();
 
-                    const eye = new THREE.Group(); trackGroup.add(eye);
-                    const lens = add(eye, new THREE.PlaneGeometry(780, 488), new THREE.MeshBasicMaterial({ map: eyeTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+                    // Fijo en el centro del circuito: gira solo sobre su eje, sin mirar al jugador
+                    const center = new THREE.Vector3();
+                    for (let i = 0; i < 40; i++) center.add(trackCurve.getPointAt(i / 40));
+                    center.divideScalar(40); center.y += 330;
+                    const eye = new THREE.Group(); eye.position.copy(center); trackGroup.add(eye);
+                    const ball = new THREE.Group(); ball.rotation.y = Math.atan2(-center.x, -center.z); eye.add(ball);
+                    add(ball, new THREE.SphereGeometry(230, 64, 48), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), fog: false }));
+                    spin(ball, 0.22); ud.spinDecor[ud.spinDecor.length - 1].axis = 'y';
                     const glowMat = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
                     const aura = createDarkCloudSprite('rgba(126, 34, 206, 0.9)', 'rgba(59, 7, 100, 0.35)');
-                    aura.material.fog = false; aura.material.blending = THREE.AdditiveBlending; aura.scale.set(1500, 1050, 1); aura.position.z = -30; eye.add(aura);
-                    // Anillos rotos y zarcillos de energía oscura alrededor
-                    const rings = [[430, 7, 0.55, 0.1], [490, 4, 0.4, -0.16], [550, 2.5, 0.3, 0.24]].map(([r, tube, opacity, speed]) => {
-                        const ring = new THREE.Group(); ring.scale.y = 0.68; eye.add(ring);
-                        const spinner = new THREE.Group(); ring.add(spinner);
-                        for (let k = 0; k < 5; k++) add(spinner, new THREE.TorusGeometry(r, tube, 6, 40, Math.PI * 0.27), glowMat(0xa855f7, opacity), 0, 0, -10, k * Math.PI * 0.4);
-                        spin(spinner, speed); return ring;
+                    aura.material.fog = false; aura.material.blending = THREE.AdditiveBlending; aura.scale.set(1100, 1100, 1); eye.add(aura);
+                    [[290, 5, 1.2, 0, 0.2], [340, 3.5, 0.4, 0.7, -0.15], [390, 2.5, 1.7, -0.5, 0.1]].forEach(([r, tube, rx, ry, speed]) => {
+                        const tilt = new THREE.Group(); tilt.rotation.set(rx, ry, 0); eye.add(tilt);
+                        const ring = new THREE.Group(); tilt.add(ring);
+                        for (let k = 0; k < 4; k++) add(ring, new THREE.TorusGeometry(r, tube, 6, 48, Math.PI * 0.36), glowMat(0xa855f7, 0.6), 0, 0, 0, k * Math.PI / 2);
+                        spin(ring, speed);
                     });
-                    const tendrils = [];
-                    for (let k = 0; k < 16; k++) {
-                        const a = (k / 16) * Math.PI * 2, pts = Array.from({ length: 6 }, (_, i) => {
-                            const r = 300 + i * 75, bend = a + Math.sin(i * 1.7 + k) * 0.13;
-                            return new THREE.Vector3(Math.cos(bend) * r, Math.sin(bend) * r * 0.65, -20);
-                        });
-                        tendrils.push(add(eye, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, 2 + (k % 3) * 1.6, 5, false), glowMat(k % 2 ? 0x7e22ce : 0xc084fc, 0.5)));
-                    }
                     // Monolitos de energía junto a la pista
                     const rock = solid(0x1e0b36, 0x6b21a8), crystal = new THREE.OctahedronGeometry(1, 0);
                     for (let i = 0; i < 44; i++) {
@@ -2359,21 +2895,6 @@
                         add(m, crystal, rock).scale.set(4, 13 + (i % 3) * 7, 4);
                         add(m, crystal, glowMat(0xd8b4fe, 0.9), 0, 20 + (i % 3) * 7).scale.set(1.8, 3, 1.8);
                     }
-                    // La mirada: flota en el horizonte, sigue al jugador y parpadea
-                    const goal = new THREE.Vector3();
-                    let placed = false;
-                    const watch = (tSec) => {
-                        const player = frame(state.progress);
-                        goal.copy(player.pt).addScaledVector(player.tan, 1600).addScaledVector(player.normal, 240);
-                        if (placed && eye.position.distanceTo(goal) < 900) eye.position.lerp(goal, 0.12); else eye.position.copy(goal);
-                        placed = true;
-                        eye.lookAt(player.pt);
-                        const cycle = tSec % 7;
-                        lens.scale.y = cycle > 6.6 ? Math.max(0.06, Math.abs(cycle - 6.8) * 5) : 1;
-                        rings.forEach((ring, i) => ring.scale.setScalar(1 + Math.sin(tSec * 1.8 + i) * 0.035).multiply(new THREE.Vector3(1, 0.68, 1)));
-                        tendrils.forEach((t, i) => { t.material.opacity = 0.3 + 0.3 * Math.sin(tSec * 3 + i * 1.9); });
-                    };
-                    watch(0); ud.updaters.push(watch);
                     break;
                 }
                 case 'prismatic-wormhole-nexus': {
@@ -3067,7 +3588,7 @@
                 const isGate = state.noObstacles ? true : (i % 3 === 0);
                 const mesh = new THREE.Mesh(isGate ? padGeo : mineGeo, isGate ? padMat : mineMat);
                 entitiesGroup.add(mesh);
-                state.entities.push({ t, lane, isGate, active: true, mesh });
+                state.entities.push({ t, lane, isGate, used: [false, false], mesh }); // [J1, J2]
             }
             rivalsGroup.clear();
             if (state.gameMode === 'single') {
@@ -3189,8 +3710,8 @@
             p.pulseCd = 3.2; AudioEngine.playPulse();
             let cleared = 0;
             for (const e of state.entities) {
-                if (e.active && !e.isGate && (e.t - p.progress) > -0.02 && (e.t - p.progress) < 0.14) {
-                    e.active = false; e.mesh.visible = false; cleared += 1; p.score += 200;
+                if (!e.used[isP2 ? 1 : 0] && !e.isGate && (e.t - p.progress) > -0.02 && (e.t - p.progress) < 0.14) {
+                    e.used[isP2 ? 1 : 0] = true; cleared += 1; p.score += 200;
                 }
             }
             showToast(cleared > 0 ? `${isP2 ? 'J2 ' : ''}EMP: ${cleared} MINAS` : `${isP2 ? 'J2 ' : ''}EMP PULSE`);
@@ -3244,9 +3765,9 @@
                 p.lap = newLap; p.lapTime = 0; AudioEngine.playLap(false);
             }
             for (const e of state.entities) {
-                if (!e.active) continue;
+                if (e.used[isP2 ? 1 : 0]) continue;
                 if (Math.abs(e.t - p.progress) < 0.013 && Math.abs(e.lane - p.lateral) < 0.35) {
-                    e.active = false; e.mesh.visible = false;
+                    e.used[isP2 ? 1 : 0] = true;
                     if (e.isGate) { p.nitro = Math.min(100, p.nitro + 34); p.hull = Math.min(100, p.hull + 8); p.score += 350; AudioEngine.playGate(); }
                     else if (p.invuln <= 0) {
                         p.speed *= ship.trait === 'breaker' ? 0.78 : 0.62;
@@ -3451,7 +3972,6 @@
             if (state.gameMode === 'split' && !stepPilot(state.p2, inputP2, p2Ship, speedMult, curveLen, dt, true)) return;
 
             for (const e of state.entities) {
-                if (!e.active) continue;
                 const modT = e.t % 1, pt = trackCurve.getPointAt(modT), tan = trackCurve.getTangentAt(modT).normalize();
                 const right = new THREE.Vector3().crossVectors(tan, new THREE.Vector3(0, 1, 0)).normalize();
                 e.mesh.position.copy(pt).addScaledVector(right, e.lane * TRACK_HALF_WIDTH);
@@ -3532,6 +4052,14 @@
             pulseEl.style.color = state.pulseCd <= 0 ? '#00e5ff' : '#94a3b8';
         }
 
+        // Muestra a cada piloto solo lo que aún puede tocar: sin usar y a menos de una vuelta
+        function showEntitiesFor(p, who) {
+            for (const e of state.entities) {
+                const ahead = e.t - p.progress;
+                e.mesh.visible = !e.used[who] && ahead > -0.013 && ahead < 1;
+            }
+        }
+
         function animate(now) {
             const dt = Math.min(0.05, (now - state.lastTime) / 1000 || 0.016);
             state.lastTime = now;
@@ -3551,20 +4079,21 @@
             }
             if (webglReady && renderer && scene && camera) {
                 const w = window.innerWidth, h = window.innerHeight;
-                const split = state.mode === 'race' && state.gameMode === 'split';
+                // También en pausa o resultados, para que no se mezclen las dos vistas
+                const split = state.mode !== 'hangar' && state.gameMode === 'split';
                 camera.fov = split ? 50 : 62;
                 if (split) {
                     const half = Math.floor(h / 2), topH = h - half;
                     renderer.setScissorTest(true);
                     renderer.setViewport(0, half, w, topH); renderer.setScissor(0, half, w, topH);
-                    camera.aspect = w / topH; camera.updateProjectionMatrix(); renderer.render(scene, camera);
+                    camera.aspect = w / topH; camera.updateProjectionMatrix(); showEntitiesFor(state, 0); renderer.render(scene, camera);
                     renderer.setViewport(0, 0, w, half); renderer.setScissor(0, 0, w, half);
-                    cameraP2.fov = 50; cameraP2.aspect = w / half; cameraP2.updateProjectionMatrix(); renderer.render(scene, cameraP2);
+                    cameraP2.fov = 50; cameraP2.aspect = w / half; cameraP2.updateProjectionMatrix(); showEntitiesFor(state.p2, 1); renderer.render(scene, cameraP2);
                     renderer.setScissorTest(false);
                 } else {
                     renderer.setScissorTest(false);
                     renderer.setViewport(0, 0, w, h);
-                    camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.render(scene, camera);
+                    camera.aspect = w / h; camera.updateProjectionMatrix(); showEntitiesFor(state, 0); renderer.render(scene, camera);
                 }
             }
             requestAnimationFrame(animate);
